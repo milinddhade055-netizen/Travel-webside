@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WanderWorld | Explore The World</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f7f9fc;
+    color:#222;
+}
+
+/* NAVBAR */
+
+nav{
+    position:absolute;
+    top:0;
+    width:100%;
+    z-index:10;
+    padding:25px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#ffd166;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffd166;
+}
+
+.nav-btn{
+    background:#ff6b35;
+    padding:12px 22px;
+    border-radius:25px;
+}
+
+/* HERO */
+
+.hero{
+    height:720px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1500534623283-312aade485b7")
+    center/cover;
+
+    display:flex;
+    align-items:center;
+    padding:0 7%;
+    color:white;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.hero h1{
+    font-size:70px;
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    padding:15px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.primary{
+    background:#ff6b35;
+    color:white;
+}
+
+.secondary{
+    background:white;
+    color:#222;
+}
+
+/* SEARCH */
+
+.search{
+    width:86%;
+    margin:-50px auto 0;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 35px rgba(0,0,0,.15);
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.search input,
+.search select{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+/* GENERAL */
+
+section{
+    padding:90px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#777;
+}
+
+/* DESTINATIONS */
+
+.destinations{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.destination{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.destination:hover{
+    transform:translateY(-10px);
+}
+
+.destination img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.destination-content{
+    padding:22px;
+}
+
+.destination-content h3{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.destination-content p{
+    color:#777;
+    margin-bottom:15px;
+}
+
+.price{
+    color:#ff6b35;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* EXPERIENCE */
+
+.experience{
+    background:#fff;
+}
+
+.experience-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.experience-card{
+    text-align:center;
+    padding:35px 20px;
+    background:#f7f9fc;
+    border-radius:15px;
+}
+
+.experience-card .icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.experience-card h3{
+    margin-bottom:10px;
+}
+
+.experience-card p{
+    color:#777;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.about p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+/* OFFER */
+
+.offer{
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1469474968028-56623f02e42e")
+    center/cover;
+
+    color:white;
+    text-align:center;
+    padding:110px 7%;
+}
+
+.offer h2{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.offer p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111827;
+    color:white;
+    padding:60px 7%;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+footer h3{
+    margin-bottom:20px;
+}
+
+footer p,
+footer a{
+    color:#aaa;
+    margin-bottom:10px;
+    display:block;
+    text-decoration:none;
+}
+
+.social{
+    display:flex;
+    gap:15px;
+    font-size:25px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:50px;
+    }
+
+    .search{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .destinations{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .experience-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero{
+        height:650px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .search{
+        grid-template-columns:1fr;
+        width:90%;
+    }
+
+    .destinations{
+        grid-template-columns:1fr;
+    }
+
+    .experience-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+Wander<span>World</span> ✈
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#destinations">Destinations</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+
+<a href="#contact" class="nav-btn">
+Contact
+</a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Discover Your<br>
+Next Adventure
+</h1>
+
+<p>
+Explore breathtaking destinations, unforgettable experiences
+and beautiful places around the world.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#destinations" class="btn primary">
+Explore Destinations
+</a>
+
+<a href="#about" class="btn secondary">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="search">
+
+<input type="text" placeholder="Where do you want to go?">
+
+<input type="date">
+
+<select>
+<option>2 Travellers</option>
+<option>1 Traveller</option>
+<option>3 Travellers</option>
+<option>4 Travellers</option>
+</select>
+
+<a href="#destinations" class="btn primary">
+Search
+</a>
+
+</div>
+
+
+<!-- DESTINATIONS -->
+
+<section id="destinations">
+
+<div class="section-title">
+
+<h2>Popular Destinations</h2>
+
+<p>
+Places that travelers love the most
+</p>
+
+</div>
+
+
+<div class="destinations">
+
+<div class="destination">
+
+<img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da">
+
+<div class="destination-content">
+
+<h3>Jaipur, India</h3>
+
+<p>
+Royal palaces, forts and colorful markets.
+</p>
+
+<div class="price">
+From ₹7,999
+</div>
+
+</div>
+
+</div>
+
+
+<div class="destination">
+
+<img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2">
+
+<div class="destination-content">
+
+<h3>Goa, India</h3>
+
+<p>
+Beautiful beaches, sunsets and nightlife.
+</p>
+
+<div class="price">
+From ₹5,499
+</div>
+
+</div>
+
+</div>
+
+
+<div class="destination">
+
+<img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4">
+
+<div class="destination-content">
+
+<h3>Bali, Indonesia</h3>
+
+<p>
+Tropical beaches, temples and adventure.
+</p>
+
+<div class="price">
+From ₹24,999
+</div>
+
+</div>
+
+</div>
+
+
+<div class="destination">
+
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada">
+
+<div class="destination-content">
+
+<h3>Paris, France</h3>
+
+<p>
+Romantic streets, Eiffel Tower and culture.
+</p>
+
+<div class="price">
+From ₹49,999
+</div>
+
+</div>
+
+</div>
+
+
+<div class="destination">
+
+<img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff">
+
+<div class="destination-content">
+
+<h3>Maldives</h3>
+
+<p>
+Crystal-clear water and luxury island resorts.
+</p>
+
+<div class="price">
+From ₹34,999
+</div>
+
+</div>
+
+</div>
+
+
+<div class="destination">
+
+<img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e">
+
+<div class="destination-content">
+
+<h3>Tokyo, Japan</h3>
+
+<p>
+Modern cities, ancient temples and amazing food.
+</p>
+
+<div class="price">
+From ₹59,999
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section class="experience" id="experience">
+
+<div class="section-title">
+
+<h2>Why Travel With Us?</h2>
+
+<p>
+Everything you need for a perfect journey
+</p>
+
+</div>
+
+
+<div class="experience-grid">
+
+<div class="experience-card">
+
+<div class="icon">🌎</div>
+
+<h3>100+ Destinations</h3>
+
+<p>
+Explore amazing places around the world.
+</p>
+
+</div>
+
+
+<div class="experience-card">
+
+<div class="icon">🏨</div>
+
+<h3>Best Hotels</h3>
+
+<p>
+Comfortable stays at the best prices.
+</p>
+
+</div>
+
+
+<div class="experience-card">
+
+<div class="icon">💳</div>
+
+<h3>Secure Booking</h3>
+
+<p>
+Safe and simple booking experience.
+</p>
+
+</div>
+
+
+<div class="experience-card">
+
+<div class="icon">🛟</div>
+
+<h3>24/7 Support</h3>
+
+<p>
+We are always here when you need us.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="about">
+
+<div>
+
+<img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828">
+
+</div>
+
+
+<div>
+
+<h2>
+Travel is the only thing you buy that makes you richer.
+</h2>
+
+<p>
+At WanderWorld, we believe travel should be simple,
+exciting and unforgettable.
+</p>
+
+<p>
+From relaxing beach holidays to adventurous mountain
+journeys, we help you discover experiences that create
+memories for a lifetime.
+</p>
+
+<a href="#destinations" class="btn primary">
+Start Exploring
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- OFFER -->
+
+<section class="offer">
+
+<h2>
+Your Dream Trip Starts Here
+</h2>
+
+<p>
+Pack your bags. The world is waiting for you.
+</p>
+
+<a href="#destinations" class="btn primary">
+Explore Now
+</a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<div class="footer-grid">
+
+<div>
+
+<h3>WanderWorld ✈</h3>
+
+<p>
+Making travel simple, beautiful and unforgettable.
+</p>
+
+<div class="social">
+<span>🌐</span>
+<span>📷</span>
+<span>▶️</span>
+</div>
+
+</div>
+
+
+<div>
+
+<h3>Explore</h3>
+
+<a href="#home">Home</a>
+<a href="#destinations">Destinations</a>
+<a href="#experience">Experience</a>
+<a href="#about">About</a>
+
+</div>
+
+
+<div>
+
+<h3>Popular</h3>
+
+<a href="#">India</a>
+<a href="#">Bali</a>
+<a href="#">Maldives</a>
+<a href="#">Paris</a>
+
+</div>
+
+
+<div>
+
+<h3>Contact</h3>
+
+<p>📧 hello@wanderworld.com</p>
+<p>📞 +91 98765 43210</p>
+<p>📍 Mumbai, India</p>
+
+</div>
+
+</div>
+
+</footer>
+
+</body>
+</html>
